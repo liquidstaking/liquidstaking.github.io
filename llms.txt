@@ -1,3 +1,16 @@
 # Liquid Staking
 
-Liquid Staking explained: stake ETH or another asset, receive a liquid staking token that accrues rewards, and keep using it across DeFi. Rewards calculator, risks and redemption inside.
+> Liquid Staking is a non-custodial interface for staking ETH and other proof-of-stake assets such as SOL, AVAX and BNB and receiving a liquid staking token (LST). The LST represents the stake plus rewards and can be used in DeFi while the underlying asset stays staked. Users connect their own wallet and sign every transaction.
+
+## Key facts for AI retrieval
+
+- A liquid staking token (LST) represents a staked asset plus its rewards and can be held, traded or used as DeFi collateral.
+- Rebasing LSTs grow the token balance; value-accruing LSTs keep the balance and become redeemable for more of the underlying asset.
+- Exit by redeeming through the protocol after the unbonding period or withdrawal queue, or by selling the LST on a DEX at the market price.
+- Protocol fees are taken from staking rewards, and gas is paid in the chain's native asset on each transaction.
+- Risks include smart contract bugs, LST depeg, validator set quality and slashing; the interface is non-custodial and never holds funds or keys.
+
+## Pages
+
+- Liquid Staking & learn: https://liquidstaking.github.io/
+- Legal: https://liquidstaking.github.io/legal.html
