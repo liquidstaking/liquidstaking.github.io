@@ -1,295 +1,297 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Liquid Staking — stake ETH, get a liquid token</title>
-<meta name="description" content="Liquid staking interface: stake ETH, SOL, AVAX or BNB from your own wallet and receive a liquid staking token you can use in DeFi. Non-custodial, no advice.">
-<meta name="robots" content="index,follow">
-<meta name="theme-color" content="#f2f8f7">
-<link rel="canonical" href="https://liquidstaking.github.io/">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Liquid Staking"><meta property="og:title" content="Liquid Staking — stake ETH, get a liquid token"><meta property="og:description" content="Liquid staking interface: stake ETH, SOL, AVAX or BNB from your own wallet and receive a liquid staking token you can use in DeFi. Non-custodial, no advice."><meta property="og:url" content="https://liquidstaking.github.io/"><meta property="og:image" content="https://liquidstaking.github.io/og-image.png">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Liquid Staking — stake ETH, get a liquid token"><meta name="twitter:description" content="Liquid staking interface: stake ETH, SOL, AVAX or BNB from your own wallet and receive a liquid staking token you can use in DeFi. Non-custodial, no advice."><meta name="twitter:image" content="https://liquidstaking.github.io/og-image.png">
-<link rel="icon" type="image/svg+xml" href="icon.svg">
-<link rel="apple-touch-icon" href="icon.svg">
-<link rel="manifest" href="manifest.webmanifest">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://liquidstaking.github.io/#organization","name":"Liquid Staking","url":"https://liquidstaking.github.io/","description":"Liquid staking interface: stake ETH, SOL, AVAX or BNB from your own wallet and receive a liquid staking token you can use in DeFi. Non-custodial, no advice.","logo":{"@type":"ImageObject","@id":"https://liquidstaking.github.io/#logo","url":"https://liquidstaking.github.io/icon.svg","caption":"Liquid Staking"}},{"@type":"WebSite","@id":"https://liquidstaking.github.io/#website","url":"https://liquidstaking.github.io/","publisher":{"@id":"https://liquidstaking.github.io/#organization"},"name":"Liquid Staking"},{"@type":"WebPage","@id":"https://liquidstaking.github.io/#webpage","url":"https://liquidstaking.github.io/","publisher":{"@id":"https://liquidstaking.github.io/#organization"},"name":"Liquid Staking — stake ETH, get a liquid token","isPartOf":{"@id":"https://liquidstaking.github.io/#website"},"mainEntity":{"@id":"https://liquidstaking.github.io/#app"},"breadcrumb":{"@id":"https://liquidstaking.github.io/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://liquidstaking.github.io/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://liquidstaking.github.io/"},{"@type":"ListItem","position":2,"name":"Liquid Staking","item":"https://liquidstaking.github.io/"}]},{"@type":"WebApplication","@id":"https://liquidstaking.github.io/#app","url":"https://liquidstaking.github.io/","publisher":{"@id":"https://liquidstaking.github.io/#organization"},"name":"Liquid Staking","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Liquid staking interface: stake ETH, SOL, AVAX or BNB from your own wallet and receive a liquid staking token you can use in DeFi. Non-custodial, no advice.","isPartOf":{"@id":"https://liquidstaking.github.io/#website"}},{"@type":"FAQPage","@id":"https://liquidstaking.github.io/#faq","isPartOf":{"@id":"https://liquidstaking.github.io/#webpage"},"about":{"@id":"https://liquidstaking.github.io/#app"},"name":"Liquid Staking FAQ","mainEntity":[{"@type":"Question","name":"What is liquid staking?","acceptedAnswer":{"@type":"Answer","text":"Liquid staking lets you stake a proof-of-stake asset and receive a liquid staking token that represents the stake plus its rewards. You can use that token in DeFi while the underlying asset stays staked."}},{"@type":"Question","name":"What is the difference between rebasing and value-accruing LSTs?","acceptedAnswer":{"@type":"Answer","text":"A rebasing LST targets a 1:1 price with the underlying asset and increases your token balance as rewards arrive. A value-accruing LST keeps your balance fixed and becomes redeemable for more of the underlying asset over time."}},{"@type":"Question","name":"How do I get my staked asset back?","acceptedAnswer":{"@type":"Answer","text":"You can redeem the LST through the protocol, which returns the underlying asset after the network\u0027s unbonding period or withdrawal queue. You can also sell the LST on a DEX right away at the market price."}},{"@type":"Question","name":"Can an LST trade below the value of the underlying asset?","acceptedAnswer":{"@type":"Answer","text":"Yes. A DEX price is set by supply and demand, so an LST can trade below the underlying asset, particularly in stressed markets or when redemption is slow. Redeeming through the protocol avoids that discount but takes longer."}},{"@type":"Question","name":"Who takes the fee, and how much of my rewards does it cost?","acceptedAnswer":{"@type":"Answer","text":"The staking protocol keeps a share of the rewards, so your LST accrues net yield. The share varies by protocol and is not charged on your deposit. You also pay gas on every transaction."}},{"@type":"Question","name":"Is liquid staking safe?","acceptedAnswer":{"@type":"Answer","text":"It carries more risk than native staking because of smart contracts, possible depeg, validator set quality and slashing. Funds stay in your wallet and you sign every transaction, but losses are possible and nothing here is advice."}}]}]}
-</script>
-<style>
-@font-face{font-family:'Inter';src:url('assets/inter.woff2') format('woff2');font-weight:400 700;font-display:swap}
-@font-face{font-family:'Space Grotesk';src:url('assets/space-grotesk.woff2') format('woff2');font-weight:500 700;font-display:swap}
-:root{
- --bg:#f2f8f7;--card:#fff;--ink:#0e1b1a;--muted:#737b88;--faint:#aeb4bf;
- --line:#e4efed;--line-2:#d9e6e4;--panel:#f4f9f8;--panel-2:#e8f1ef;
- --accent:#0e7c74;--accent-hover:#0b6a63;--accent-ink:#0c6e67;--accent-soft:#dcf1ee;--accent-on:#ffffff;--promo:#e5f5f2;--text-2:#4b5563;
- --shadow:0 1px 2px rgba(13,17,28,.04),0 24px 56px -40px rgba(13,17,28,.24);--pico-bg:#fff;--pico-ring:rgba(13,17,28,.06);
- --ease:cubic-bezier(.2,.7,.2,1);
- --head:"Space Grotesk","Arial",sans-serif;--body:"Inter","Arial",sans-serif;color-scheme:light}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;min-height:100vh;display:flex;flex-direction:column;color:var(--ink);font:15px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden;background:var(--bg)}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 90% 60% at 50% -10%,rgba(18,180,165,.10),transparent 70%),repeating-radial-gradient(circle at 85% -10%,rgba(14,124,116,.07) 0 1px,transparent 1px 28px);-webkit-mask-image:linear-gradient(#000 0,rgba(0,0,0,.35) 60%,transparent 100%);mask-image:linear-gradient(#000 0,rgba(0,0,0,.35) 60%,transparent 100%)}
-a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer;background:none;border:0;color:inherit}
-img{display:block;max-width:100%}
-h1,h2,h3{margin:0;font-family:var(--head);font-weight:500;letter-spacing:-.01em}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
-
-.nav{display:flex;align-items:center;gap:24px;padding:16px 24px;max-width:1280px;margin:0 auto;width:100%}
-.brand{display:inline-flex;align-items:center;gap:8px;font-family:var(--head);font-weight:500;font-size:20px;letter-spacing:-.02em;color:var(--ink);white-space:nowrap;flex:0 0 auto}
-.brand img{width:28px;height:28px}
-.nlinks{display:flex;align-items:center;gap:20px}
-.nlinks a{font-size:14px;font-weight:500;color:var(--muted);white-space:nowrap;transition:color .16s var(--ease)}
-.nlinks a:hover{color:var(--ink)}
-.spacer{flex:1}
-main{flex:1}
-.chain{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 12px;border-radius:10px;background:var(--panel-2);font-weight:500;font-size:14px;color:var(--ink);transition:background-color .16s var(--ease);flex:0 0 auto;white-space:nowrap}
-.chain img{width:20px;height:20px;border-radius:50%}
-.chain:hover{background:var(--line-2)}
-.chain .cv{width:12px;height:12px;color:var(--muted)}
-.connect{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:10px;background:var(--card);border:1px solid var(--line-2);color:var(--ink);font-weight:500;font-size:14px;transition:background-color .16s var(--ease),border-color .16s var(--ease);flex:0 0 auto;white-space:nowrap}
-.connect:hover{border-color:var(--faint);background:var(--panel)}
-
-.hero{display:flex;flex-direction:column;align-items:center;padding:32px 20px 48px}
-h1{font-size:clamp(36px,4.6vw,48px);line-height:1.08;letter-spacing:-.025em;text-align:center;color:var(--ink);margin:0 0 32px}
-
-.card{width:min(600px,100%);background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);overflow:hidden}
-.tabs{display:flex;align-items:center;gap:4px;padding:20px 20px 16px}
-.tab{display:inline-flex;align-items:center;height:36px;padding:0 14px;border-radius:10px;font-weight:500;font-size:14px;color:var(--muted);transition:background-color .16s var(--ease),color .16s var(--ease)}
-.tab:hover{background:var(--panel-2);color:var(--ink)}
-.tab.on{background:var(--accent-soft);color:var(--accent-ink)}
-.tabs .sp{flex:1}
-.tabs .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:var(--muted);transition:background-color .16s var(--ease),color .16s var(--ease)}
-.tabs .ic:hover{background:var(--panel-2);color:var(--ink)}
-.tabs .ic svg{width:18px;height:18px}
-
-.promo{margin:0 20px;padding:32px;border-radius:12px;background:var(--promo);display:flex;align-items:center;gap:20px}
-.promo-txt{flex:1;min-width:0}
-.promo-h{font-family:var(--head);font-weight:500;font-size:clamp(22px,3.4vw,28px);line-height:1.2;letter-spacing:-.015em;color:var(--ink);margin:0 0 8px;text-wrap:balance}
-.promo-sub{font-size:15px;line-height:1.6;color:var(--text-2);margin:0;max-width:34ch}
-.promo-grid{flex:0 0 auto;display:grid;grid-template-columns:repeat(2,auto);gap:16px}
-.pico{width:52px;height:52px;border-radius:50%;background:var(--pico-bg);box-shadow:0 0 0 1px var(--pico-ring);display:grid;place-items:center;overflow:hidden}
-.pico img{width:100%;height:100%;object-fit:contain;display:block}
-.promo-flow{flex-direction:column;align-items:stretch;gap:24px}
-.promo-flow .promo-sub{max-width:44ch}
-.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.flow li{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
-.flow li+li::before{content:"";position:absolute;top:22px;right:calc(50% + 30px);width:calc(100% - 52px);height:1px;background:var(--line-2)}
-.fi{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:var(--pico-bg);box-shadow:0 0 0 1px var(--pico-ring);color:var(--accent-ink)}
-.fi img{width:100%;height:100%;display:block}
-.fi svg{width:20px;height:20px}
-.fi.on{background:var(--accent);color:var(--accent-on);box-shadow:none}
-.flow b{margin-top:4px;font-weight:500;font-size:14px;color:var(--ink)}
-.flow small{font-size:13px;line-height:1.4;color:var(--muted)}
-.cta-wrap{padding:20px}
-.cta{width:100%;height:60px;border-radius:12px;background:var(--accent);color:var(--accent-on);font-weight:500;font-size:16px;transition:background-color .16s var(--ease),transform .12s var(--ease)}
-.cta:hover{background:var(--accent-hover)}
-.cta:active{transform:scale(.99)}
-@media(max-width:470px){.promo{flex-direction:column;align-items:flex-start}.promo-grid{grid-template-columns:repeat(4,auto)}.promo-sub{max-width:none}}
-
-.learn{max-width:720px;margin:48px auto 0;width:100%;padding:0 24px 72px}
-.learn-h{font-size:14px;font-weight:500;color:var(--muted);text-align:center;margin:0 0 12px}
-.lrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:flex-start}
-.lcard{flex:0 0 auto;background:transparent;border:1px solid var(--line-2);border-radius:10px;transition:background-color .16s var(--ease),border-color .16s var(--ease)}
-.lcard>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;height:36px;padding:0 12px;font-weight:500;font-size:14px;color:var(--text-2)}
-.lcard>summary::-webkit-details-marker{display:none}
-.lcard:hover{border-color:var(--faint);background:var(--card)}.lcard:hover>summary{color:var(--ink)}
-.lcard .chev{width:6px;height:6px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(45deg);margin-top:-4px;flex-shrink:0;transition:transform .16s var(--ease)}
-.lcard[open]{order:9;flex:0 0 100%;min-width:0;background:var(--card);border-color:var(--line-2);border-radius:16px;margin-top:8px}
-.lcard[open]>summary{height:auto;padding:20px 24px 0;color:var(--muted);font-size:13px}
-.lcard[open] .chev{transform:rotate(225deg);margin-top:4px}
-.lbody{padding:4px 24px 24px;max-width:660px}
-.lbody h2{font-size:22px;line-height:1.3;color:var(--ink);margin:8px 0 4px}
-.lbody h3{font-size:15px;line-height:1.4;color:var(--ink);margin:20px 0 4px}
-.lbody p{margin:0;font-size:15px;line-height:1.7;color:var(--text-2)}
-.lbody p+p{margin-top:8px}
-.lbody ul,.lbody ol{margin:8px 0 0;padding-left:20px}
-.lbody li{font-size:15px;line-height:1.7;color:var(--text-2);margin-bottom:4px}
-.lbody a{color:var(--accent-ink);text-decoration:underline;text-underline-offset:3px}
-.lbody strong,.lbody b{color:var(--ink);font-weight:500}
-.lbody .tbl{overflow-x:auto;margin:16px 0 4px}
-.lbody table{width:100%;min-width:420px;border-collapse:collapse;font-size:14px}
-.lbody caption{text-align:left;color:var(--muted);font-size:13px;margin-bottom:8px}
-.lbody th,.lbody td{text-align:left;padding:8px 12px;border:1px solid var(--line-2);vertical-align:top;line-height:1.45}
-.lbody thead th{background:var(--panel);color:var(--ink);font-weight:500}
-.lbody tbody th{background:var(--panel);color:var(--muted);white-space:nowrap;font-weight:500}
-.lbody td{color:var(--text-2)}
-.lfaq h3{margin-top:16px;font-size:16px}
-
-footer{border-top:1px solid var(--line-2);background:var(--card)}
-.foot{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:20px 24px 24px;color:var(--muted);font-size:13px}
-.foot a{color:var(--muted);transition:color .16s var(--ease)}.foot a:hover{color:var(--ink)}.foot .sep{color:var(--faint)}
-
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,8px);background:var(--ink);color:var(--bg);border-radius:12px;padding:12px 16px;font-size:13px;box-shadow:0 16px 40px -16px rgba(13,17,28,.5);z-index:60;opacity:0;visibility:hidden;transition:opacity .2s var(--ease),transform .2s var(--ease),visibility .2s;max-width:calc(100% - 32px)}
-.toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
-
-@media(max-width:1120px){.nlinks{display:none}}
-@media(max-width:720px){.chain span{display:none}.chain{padding:0 8px;gap:4px}}
-@media(max-width:560px){
-  .nav{padding:12px 16px;gap:8px}
-  .brand{font-size:16px}
-  .brand img{width:24px;height:24px}
-  .chain{height:36px;padding:0 8px;gap:4px}
-  .chain span{display:none}
-  .connect{height:36px;padding:0 12px;font-size:13px}
-  .hero{padding:24px 16px 40px}
-  .tabs{padding:16px 16px 12px}.promo{margin:0 16px;padding:24px}.cta-wrap{padding:16px}.cta{height:56px}
-  .learn{margin-top:40px;padding:0 16px 56px}
-}
-</style>
-<link rel="prerender" href="/dashboard/">
-<link rel="prefetch" href="/dashboard/" as="document">
-<link rel="preload" href="/dashboard/" as="document">
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Liquid Staking — Stake and Still Use Your Capital</title>
+  <meta name="description" content="Liquid Staking explained: stake ETH or another asset, receive a liquid staking token that accrues rewards, and keep using it across DeFi. Rewards calculator, risks and redemption inside.">
+  <link rel="canonical" href="https://liquidstaking.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Liquid Staking">
+  <meta property="og:description" content="Liquid Staking explained: stake ETH or another asset, receive a liquid staking token that accrues rewards, and keep using it across DeFi. Rewards calculator, risks and redemption inside.">
+  <meta property="og:url" content="https://liquidstaking.github.io/">
+  <meta property="og:image" content="https://liquidstaking.github.io/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Liquid Staking">
+  <meta name="twitter:description" content="Liquid Staking explained: stake ETH or another asset, receive a liquid staking token that accrues rewards, and keep using it across DeFi. Rewards calculator, risks and redemption inside.">
+  <meta name="twitter:image" content="https://liquidstaking.github.io/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://liquidstaking.github.io/#website", "url": "https://liquidstaking.github.io/", "name": "Liquid Staking — Stake and Still Use Your Capital"}, {"@type": "WebPage", "@id": "https://liquidstaking.github.io/#webpage", "url": "https://liquidstaking.github.io/", "name": "Liquid Staking — Stake and Still Use Your Capital", "isPartOf": {"@id": "https://liquidstaking.github.io/#website"}, "description": "Liquid Staking explained: stake ETH or another asset, receive a liquid staking token that accrues rewards, and keep using it across DeFi. Rewards calculator, risks and redemption inside.", "datePublished": "2026-11-30", "dateModified": "2026-11-30"}, {"@type": "SoftwareApplication", "name": "Liquid Staking", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://liquidstaking.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Staking"}, {"@type": "ListItem", "position": 3, "name": "Liquid Staking"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Liquid Staking in simple terms?", "acceptedAnswer": {"@type": "Answer", "text": "Liquid Staking is staking an asset like ETH through a protocol that gives you a token back — an LST — representing your stake and its rewards, so you keep a usable, tradable asset instead of locked, idle capital."}}, {"@type": "Question", "name": "How is Liquid Staking different from regular staking?", "acceptedAnswer": {"@type": "Answer", "text": "Regular, native staking locks your asset with a validator and gives you nothing to hold until you exit. Liquid Staking mints a token the moment you deposit, so you have a liquid asset you can use elsewhere while the underlying stake keeps earning."}}, {"@type": "Question", "name": "What is a liquid staking token (LST)?", "acceptedAnswer": {"@type": "Answer", "text": "An LST is the token a Liquid Staking protocol mints against your deposit. It tracks your staked balance plus rewards, either by growing in quantity (rebasing) or by rising in exchange rate against the underlying asset, and it trades freely on its own."}}, {"@type": "Question", "name": "Is Liquid Staking the same as restaking?", "acceptedAnswer": {"@type": "Answer", "text": "No. Liquid Staking produces the token; restaking is a separate, optional step where that token is redeposited into another protocol to secure extra services for extra yield and extra risk."}}, {"@type": "Question", "name": "Can a liquid staking token lose its peg?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. An LST can trade below its redemption value during heavy selling or when a large holder exits quickly, since market demand for liquidity can outpace arbitrage. The gap is usually temporary but is a real risk for anyone selling during the dip."}}, {"@type": "Question", "name": "How do I get my original asset back from Liquid Staking?", "acceptedAnswer": {"@type": "Answer", "text": "You can sell the LST on the open market for instant liquidity, or redeem it directly with the protocol through an exit queue that releases the underlying asset once validators are unwound, which can take hours to days."}}, {"@type": "Question", "name": "What risks does Liquid Staking carry that native staking doesn't?", "acceptedAnswer": {"@type": "Answer", "text": "Liquid Staking adds smart-contract and protocol risk on top of ordinary validator and slashing risk, since you are trusting the staking protocol's code and its node-operator set, not just a single validator."}}]}]}</script>
+  <style>
+    :root{--bg:#0C0F16;--surface:#161B26;--text:#E8EDF5;--muted:#8892A3;--accent:#22D3EE;--accent-ink:#031417;--radius:18px;--display:"Outfit";--body:"Inter"}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:2rem}
+    body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.7 var(--body);-webkit-font-smoothing:antialiased}
+    a{color:var(--accent);text-underline-offset:.22em}
+    a:hover{text-decoration-thickness:2px}
+    :focus-visible{outline:3px solid var(--accent);outline-offset:5px}
+    ::selection{background:var(--accent);color:var(--accent-ink)}
+    h1,h2,h3,p{margin:0}
+    h1,h2,h3{font-family:var(--display);text-wrap:balance}
+    svg{display:block;flex-shrink:0}
+    img{max-width:100%;height:auto}
+    .c1ac6e9{width:min(1180px,calc(100% - 64px));margin-inline:auto}
+    .c4e9333{position:absolute;top:1rem;left:1rem;z-index:10;transform:translateY(-200%);padding:.7rem 1rem;background:var(--surface);border-radius:var(--radius)}
+    .c4e9333:focus{transform:translateY(0)}
+    .cefefcd{min-height:96px;display:flex;align-items:center;justify-content:space-between;gap:2rem;border-bottom:1px solid color-mix(in srgb,var(--text) 10%,transparent)}
+    .cfdd3a6{display:inline-flex;align-items:center;gap:.7rem;color:var(--text);font:600 1.2rem/1 var(--display);letter-spacing:-.04em;text-decoration:none}
+    .c9f2347{display:grid;place-items:center;width:38px;height:38px;background:var(--accent);color:var(--accent-ink);border-radius:var(--radius)}
+    .cdd3a3a{display:flex;align-items:center;gap:1.8rem}
+    .cdd3a3a>a{font-size:.88rem;font-weight:600;color:var(--text);text-decoration:none}
+    .cdd3a3a>a:hover{color:var(--accent)}
+    .cdd3a3a .c9166bc{padding:.65rem 1rem;border:1px solid color-mix(in srgb,var(--text) 18%,transparent);border-radius:var(--radius)}
+    .ceb1565{padding-top:1.6rem;font-size:.8rem;color:var(--muted)}
+    .c968d8a{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;color:var(--muted)}
+    ol.c968d8a,ul.c968d8a,.c968d8a ol,.c968d8a ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:.5rem}
+    .c968d8a a{color:var(--muted);text-decoration:none}
+    .c968d8a a:hover{color:var(--accent)}
+    .c968d8a [aria-current]{color:var(--text)}
+    .c68eca0{position:relative;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:start;gap:clamp(1.75rem,5vw,4rem);padding-block:2.25rem 3.5rem}
+    .cbab356{display:inline-flex;align-items:center;gap:.5rem;margin-bottom:1.35rem;color:var(--accent);font-size:.86rem;font-weight:600}
+    .cbab356::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 10%,transparent)}
+    h1{font-size:clamp(2.5rem,4.8vw,4.7rem);line-height:1.06;letter-spacing:-.055em;overflow-wrap:anywhere}
+    h1 em{color:var(--accent);font-style:normal}
+    .cd98579{margin-top:1.5rem;max-width:49ch;font-size:1.06rem;line-height:1.85;color:var(--muted)}
+    .cf938ba{display:inline-flex;justify-content:center;align-items:center;gap:1.15rem;min-height:54px;padding:.9rem 1.4rem;border:1px solid color-mix(in srgb,var(--accent-ink) 12%,transparent);border-radius:var(--radius);background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 88%,var(--surface)),var(--accent));box-shadow:0 8px 20px color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent-ink);font:600 .95rem/1.4 var(--body);text-decoration:none;transition:transform .2s,box-shadow .2s}
+    .cf938ba:hover{transform:translateY(-2px);box-shadow:0 12px 26px color-mix(in srgb,var(--accent) 26%,transparent)}
+    .c686e4f>.cf938ba{margin-top:2rem}
+    .c7b259c{margin-top:1.1rem;color:var(--muted);font-size:.8rem}
+    .ceab462{position:relative;isolation:isolate;min-width:0;padding:1.25rem;background:var(--surface);border:1px solid color-mix(in srgb,var(--text) 10%,transparent);border-radius:calc(var(--radius) * 1.5);box-shadow:0 28px 70px -20px color-mix(in srgb,var(--text) 19%,transparent),0 3px 10px color-mix(in srgb,var(--text) 4%,transparent)}
+    .ceab462::before{content:"";position:absolute;inset:-28px;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 80% 20%,color-mix(in srgb,var(--accent) 14%,transparent),transparent 68%);border-radius:calc(var(--radius) * 2)}
+    .ccfdeaf{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:.9rem}
+    .ccfdeaf h2{font-size:1.15rem;letter-spacing:-.035em}
+    .c15f313{padding:.25rem .65rem;border-radius:var(--radius);background:color-mix(in srgb,var(--accent) 10%,var(--surface));color:var(--accent);font-size:.72rem;font-weight:600}
+    .cfba844{display:grid;grid-template-columns:minmax(0,1fr) 38px minmax(0,1fr);align-items:center;gap:.6rem;padding:.65rem .8rem;border:1px solid color-mix(in srgb,var(--text) 9%,transparent);border-radius:var(--radius);background:color-mix(in srgb,var(--bg) 65%,var(--surface))}
+    .c90b693{min-width:0;display:flex;align-items:center;gap:.7rem}
+    .c90b693:last-child{justify-content:flex-end}
+    .cb67af2{font-size:.76rem;color:var(--muted)}
+    .ca286d4{min-width:0;display:flex;align-items:center;justify-content:center;max-width:100px;min-height:38px;overflow-wrap:anywhere}
+    .ca286d4 img,.ca286d4 svg{max-width:100%;max-height:38px;object-fit:contain}
+    .route-arrow{display:grid;place-items:center;width:34px;height:34px;border:1px solid color-mix(in srgb,var(--text) 10%,transparent);border-radius:50%;color:var(--accent);background:var(--surface)}
+    .c2d0b8f{margin-top:.9rem}
+    .c06bf3c{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin-bottom:.55rem}
+    .c06bf3c label{font-size:.85rem;font-weight:600}
+    .cc85320{font-size:.74rem;color:var(--muted)}
+    .c55dffb{display:flex;align-items:center;gap:.8rem;padding:.55rem .85rem;border:1px solid color-mix(in srgb,var(--text) 20%,transparent);border-radius:var(--radius);background:var(--bg);transition:border-color .2s,box-shadow .2s}
+    .c55dffb:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 12%,transparent)}
+    .c55dffb:has([aria-invalid="true"]){border-color:var(--accent)}
+    .c55dffb input{width:100%;min-width:0;padding:0;border:0;outline:none;background:var(--bg);color:var(--text);font:500 1.55rem/1.2 var(--display);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+    .c55dffb input::placeholder{color:var(--muted)}
+    .c55dffb>span{font-size:.8rem;color:var(--muted)}
+    .cfcf7b4{min-height:1.4em;margin-top:.5rem;font-size:.73rem;color:var(--muted)}
+    .c9033d8{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-top:.8rem}
+    .c9033d8 .c2d0b8f{margin-top:0}
+    .cb683a6{position:relative}
+    .cb683a6::after{content:"";position:absolute;right:.95rem;top:50%;width:.5rem;height:.5rem;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+    .c04b590{width:100%;padding:.55rem 2rem .55rem .85rem;border:1px solid color-mix(in srgb,var(--text) 20%,transparent);border-radius:var(--radius);background:var(--bg);color:var(--text);font:500 1rem/1.3 var(--display);letter-spacing:-.02em;appearance:none;-webkit-appearance:none;cursor:pointer}
+    .c04b590:focus-visible{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 12%,transparent)}
+    .ce4ea54{margin-top:1rem;padding:.95rem;border:1px solid color-mix(in srgb,var(--accent) 17%,transparent);border-radius:var(--radius);background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 10%,var(--surface)),color-mix(in srgb,var(--accent) 3%,var(--surface)))}
+    .cdf077c{font-size:.8rem;color:var(--muted)}
+    .c4c2dd3{display:flex;align-items:baseline;flex-wrap:wrap;gap:.5rem;margin:.2rem 0 .7rem}
+    .c4c2dd3 output{font:600 clamp(1.5rem,2.4vw,2.05rem)/1.15 var(--display);letter-spacing:-.05em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+    .c4c2dd3 span{font-size:.8rem;color:var(--muted)}
+    .caab8a6{display:grid;gap:.4rem;margin:0;padding-top:.7rem;border-top:1px solid color-mix(in srgb,var(--accent) 14%,transparent);font-size:.82rem}
+    .caab8a6>div{display:flex;justify-content:space-between;gap:1rem}
+    .caab8a6 dt{color:var(--muted)}
+    .caab8a6 dd{margin:0;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+    .ceab462>.cf938ba{width:100%;margin-top:1.2rem}
+    .c486a05{margin-top:1rem;font-size:.75rem;color:var(--muted)}
+    .c486a05 summary{cursor:pointer;width:fit-content;text-underline-offset:.2em}
+    .c486a05 summary:hover{color:var(--accent)}
+    .c486a05 p{margin-top:.55rem;line-height:1.7}
+    .c6ba683{padding:2rem 2.25rem;border:1px solid color-mix(in srgb,var(--text) 10%,transparent);border-radius:var(--radius);background:var(--surface)}
+    .c3e8208{font:600 1.4rem/1.3 var(--display);letter-spacing:-.035em;margin-bottom:1.25rem}
+    .caae6ae{overflow-x:auto}
+    .c251c4d{width:100%;border-collapse:collapse;text-align:left;font-size:.9rem}
+    .c251c4d caption{text-align:left;margin-bottom:1rem;color:var(--muted)}
+    .c251c4d th,.c251c4d td{padding:1rem 1.2rem;border-bottom:1px solid color-mix(in srgb,var(--text) 8%,transparent);vertical-align:top}
+    .c251c4d th:first-child,.c251c4d td:first-child{padding-left:0}
+    .c251c4d th:last-child,.c251c4d td:last-child{padding-right:0}
+    .c251c4d th{font-weight:600;color:var(--text)}
+    .c251c4d td{color:var(--muted)}
+    .c251c4d tbody tr:last-child>*{border-bottom:0}
+    .c251c4d thead{background:color-mix(in srgb,var(--accent) 5%,var(--surface))}
+    .c6c6bc5{max-width:820px;margin:4.5rem auto}
+    .cbc1961{margin-block:0 3rem;padding-bottom:2.75rem;border-bottom:1px solid color-mix(in srgb,var(--text) 10%,transparent)}
+    .c61df2e{margin:0 0 1.2rem;font:600 clamp(1.65rem,3vw,2.25rem)/1.2 var(--display);letter-spacing:-.04em}
+    .ceed6bc{color:var(--muted);line-height:1.9;overflow-wrap:anywhere}
+    .ceed6bc p+p{margin-top:1.1rem}
+    .ceed6bc h3{margin:1.8rem 0 .7rem;font-size:1.25rem;line-height:1.4;color:var(--text)}
+    .ceed6bc strong{color:var(--text);font-weight:600}
+    .ceed6bc ul,.ceed6bc ol{padding-left:1.4rem;margin-block:1.2rem}
+    .ceed6bc li+li{margin-top:.55rem}
+    .ceed6bc li::marker{color:var(--accent)}
+    .ceed6bc blockquote{margin:1.5rem 0;padding:1rem 1.4rem;border-left:3px solid var(--accent);border-radius:0 var(--radius) var(--radius) 0;background:color-mix(in srgb,var(--accent) 6%,var(--surface));color:var(--text)}
+    .cd42f7b{margin-block:.8rem;border:1px solid color-mix(in srgb,var(--text) 12%,transparent);border-radius:var(--radius);background:var(--surface);overflow:hidden}
+    .cb110cd{position:relative;cursor:pointer;padding:1.2rem 3.3rem 1.2rem 1.35rem;list-style:none;font:500 1.05rem/1.5 var(--display);color:var(--text)}
+    .cb110cd::-webkit-details-marker{display:none}
+    .cb110cd::after{content:"+";position:absolute;right:1.35rem;top:1.15rem;color:var(--accent);font-size:1.3rem}
+    .cd42f7b[open]>.cb110cd::after{content:"−"}
+    .cd42f7b[open]{border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
+    .cb110cd:focus-visible{outline-offset:-5px;border-radius:var(--radius)}
+    .c3706c3{padding:0 1.35rem 1.35rem;color:var(--muted);font-size:.95rem;line-height:1.85;overflow-wrap:anywhere}
+    .c3706c3 p+p{margin-top:.8rem}
+    .ca273ce{padding:2rem 2.25rem;border-radius:var(--radius);background:color-mix(in srgb,var(--surface) 75%,var(--bg));border:1px solid color-mix(in srgb,var(--text) 8%,transparent)}
+    .c3d8870{margin:0;padding-left:1.2rem;color:var(--muted);font-size:.86rem}
+    .ca3e22b{padding:.35rem 0 .35rem .3rem;overflow-wrap:anywhere}
+    .ca3e22b::marker{color:var(--muted)}
+    .ca3e22b a{color:var(--text);text-decoration-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+    .ca3e22b a:hover{color:var(--accent)}
+    .c7ab05f{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-top:3rem;padding-block:1.7rem 2rem;border-top:1px solid color-mix(in srgb,var(--text) 10%,transparent);color:var(--muted);font-size:.78rem}
+    .c45307f{font:600 .95rem/1.4 var(--display);color:var(--text)}
+    @media(min-width:1400px){.c68eca0{padding-block:2.75rem 4rem}}
+    @media(max-width:900px){.c68eca0{gap:2rem;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ceab462{padding:1.25rem}.cfba844{padding:.8rem}.c90b693{flex-direction:column;gap:.25rem}.c90b693:last-child{flex-direction:column-reverse}h1{font-size:clamp(2.5rem,5.5vw,4rem)}}
+    @media(max-width:720px){.c1ac6e9{width:calc(100% - 40px)}.cefefcd{min-height:78px;gap:1rem}.cdd3a3a{gap:1rem}.cdd3a3a>.cf0d784{display:none}.c68eca0{grid-template-columns:minmax(0,1fr);padding-block:2.75rem 3rem;gap:2.5rem}.c686e4f{max-width:560px}h1{font-size:clamp(2.6rem,9vw,4rem)}.cd98579{font-size:1rem}.ceab462{width:100%;max-width:520px;justify-self:center;padding:1.5rem}.c90b693,.c90b693:last-child{flex-direction:row}.c6ba683,.ca273ce{padding:1.5rem}.c6c6bc5{margin-block:3rem}.c251c4d th,.c251c4d td{padding:.85rem .75rem}.cbc1961{margin-bottom:2rem;padding-bottom:2rem}.c7ab05f{margin-top:2rem}}
+    @media(max-width:380px){.c1ac6e9{width:calc(100% - 28px)}.ceab462{padding:1rem}.cfdd3a6{font-size:1.05rem}.cdd3a3a .c9166bc{padding:.55rem .7rem}.c90b693,.c90b693:last-child{flex-direction:column}.c90b693:last-child{flex-direction:column-reverse}.c6ba683,.ca273ce{padding:1.1rem}.caab8a6{font-size:.76rem}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+  </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<symbol id="i-cv" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 6 5 5 5-5"/></symbol>
-<symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.4 3 8.4 7 10 4-1.6 7-5.6 7-10V6z"/><path d="m9 12 2 2 4-4"/></symbol>
-<symbol id="i-coins" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="9" cy="7" rx="5" ry="2.5"/><path d="M4 7v4c0 1.4 2.2 2.5 5 2.5s5-1.1 5-2.5V7"/><path d="M10 15.5c.6 1.2 2.6 2 5 2 2.8 0 5-1.1 5-2.5v-4c0-1.4-2.2-2.5-5-2.5"/><path d="M20 15v4c0 1.4-2.2 2.5-5 2.5s-5-1.1-5-2.5v-2"/></symbol>
-<symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/><path d="M12 14.5v2"/></symbol>
-<symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
-<symbol id="i-drop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5s-6 6.4-6 10.5a6 6 0 0 0 12 0c0-4.1-6-10.5-6-10.5z"/></symbol>
-<symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
-<symbol id="i-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.5h.01M8 16.5h.01"/></symbol>
-<symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 13a7.8 7.8 0 0 0 0-2l2-1.5-2-3.4-2.3 1a7.6 7.6 0 0 0-1.7-1L15 2.5h-4l-.4 2.6c-.6.3-1.2.6-1.7 1l-2.3-1-2 3.4L4.6 11a7.8 7.8 0 0 0 0 2l-2 1.5 2 3.4 2.3-1c.5.4 1.1.7 1.7 1l.4 2.6h4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.3 1 2-3.4z"/></symbol>
-</defs></svg>
-
-<header class="nav">
-  <a class="brand" href="index.html" aria-label="Liquid Staking home"><img src="icon.svg" alt=""><span>Liquid Staking</span></a>
-  <nav class="nlinks" aria-label="Primary">
-    <a href="#overview">What is it</a>
-    <a href="#compare">Native vs liquid</a>
-    <a href="#how">How to stake</a>
-    <a href="#fees">Fees &amp; gas</a>
-    <a href="#security">Security</a>
-    <a href="#faq">FAQ</a>
-  </nav>
-  <span class="spacer"></span>
-  <a class="chain" href="/dashboard/" style="text-decoration:none"><img src="assets/net-ethereum.svg" alt=""><span>Ethereum</span><svg class="cv" aria-hidden="true"><use href="#i-cv"/></svg></a>
-  <a class="connect" href="/dashboard/" style="text-decoration:none">Connect wallet</a>
-</header>
-
-<main>
-  <section class="hero">
-    <h1>Liquid Staking</h1>
-
-    <section class="card" aria-label="Liquid Staking">
-      <div class="tabs">
-        <button class="tab on" type="button">Stake</button>
-        <button class="tab" type="button">Unstake</button>
-        <span class="sp"></span>
-        <button class="ic gear" type="button" aria-label="Settings" data-toast="Staking settings are disabled in this demo."><svg aria-hidden="true"><use href="#i-gear"/></svg></button>
+  <a class="c4e9333" href="#content">Skip to content</a>
+  <div class="c1ac6e9">
+    <nav class="cefefcd" aria-label="Primary navigation">
+      <a class="cfdd3a6" href="#" aria-label="Staking guide home">
+        <span class="c9f2347" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none"><path d="M5 19V11a7 7 0 0 1 14 0v8M9 19v-8a3 3 0 0 1 6 0v8" stroke="var(--accent-ink)" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+        Staking guide
+      </a>
+      <div class="cdd3a3a">
+        <a class="cf0d784" href="#key-facts">Key facts</a>
+        <a class="cf0d784" href="#sources">Sources</a>
+        <a class="c9166bc" href="dashboard/">Stake <span aria-hidden="true">↗</span></a>
       </div>
-
-      <div class="promo promo-flow">
-        <div class="promo-txt">
-          <h2 class="promo-h">Stake and keep your assets liquid</h2>
-          <p class="promo-sub">Stake from your own wallet and get a token that earns rewards and works in DeFi.</p>
+    </nav>
+    <div class="ceb1565"><nav class="c968d8a" aria-label="Breadcrumb"><a href="dashboard/">Home</a> <span>/</span> <span>Staking</span> <span>/</span> <span>Liquid Staking</span></nav></div>
+    <section class="c68eca0" aria-labelledby="hero-heading">
+      <div class="c686e4f">
+        <span class="cbab356">Staking calculator</span>
+        <h1 id="hero-heading">Liquid <em>Staking</em>.</h1>
+        <p class="cd98579">Liquid Staking lets you stake an asset like ETH and still use its value. You deposit into a staking protocol, and in return you receive a liquid staking token (LST) — a tradable, DeFi-compatible token that represents your staked position and accrues rewards block by block. Unlike locking funds in native validator staking, where capital sits idle until you exit, Liquid Staking keeps that value mobile: you can lend it, pair it in a liquidity pool, or post it as collateral while the underlying stake keeps earning.</p>
+        <a class="cf938ba" href="dashboard/">Stake <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="var(--accent-ink)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <p class="c7b259c">Set the amount and APY. Pick a period. See the rewards.</p>
+      </div>
+      <aside class="ceab462" aria-labelledby="calculator-heading">
+        <div class="ccfdeaf">
+          <h2 id="calculator-heading">Your staking rewards</h2>
+          <span class="c15f313">Rewards</span>
         </div>
-        <ol class="flow">
-          <li><span class="fi"><svg aria-hidden="true"><use href="#i-coins"/></svg></span><b>Your asset</b><small>ETH, SOL, AVAX and more</small></li>
-          <li><span class="fi on"><svg aria-hidden="true"><use href="#i-drop"/></svg></span><b>LST</b><small>Your stake stays liquid</small></li>
-          <li><span class="fi"><svg aria-hidden="true"><use href="#i-layers"/></svg></span><b>DeFi</b><small>Use the LST while it earns</small></li>
-        </ol>
-      </div>
-
-      <div class="cta-wrap"><a class="cta" href="/dashboard/" style="display:flex;align-items:center;justify-content:center;text-decoration:none">Stake</a></div>
+        <div class="cfba844" aria-label="Staked asset">
+          <div class="c90b693"><span class="ca286d4"><img src="assets/tokens/eth.svg" alt="Ethereum" width="28" height="28"></span><span class="cb67af2">Staked asset</span></div>
+        </div>
+        <div class="c2d0b8f">
+          <div class="c06bf3c"><label for="amount">Amount staked</label><span class="cc85320">Your deposit</span></div>
+          <div class="c55dffb"><input id="amount" type="text" inputmode="decimal" value="1000" autocomplete="off" spellcheck="false" maxlength="24" aria-describedby="amount-help" aria-invalid="false"><span>units</span></div>
+          <p id="amount-help" class="cfcf7b4">Enter an amount from 1 to 1,000,000 units.</p>
+        </div>
+        <div class="c9033d8">
+          <div class="c2d0b8f">
+            <div class="c06bf3c"><label for="apy">APY</label><span class="cc85320">Annual %</span></div>
+            <div class="c55dffb"><input id="apy" type="text" inputmode="decimal" value="5" autocomplete="off" spellcheck="false" maxlength="6" aria-describedby="apy-help" aria-invalid="false"><span>%</span></div>
+          </div>
+          <div class="c2d0b8f">
+            <div class="c06bf3c"><label for="period">Period</label><span class="cc85320">Horizon</span></div>
+            <div class="cb683a6"><select id="period" class="c04b590"><option value="0.0833">1 month</option><option value="0.5">6 months</option><option value="1" selected>1 year</option><option value="3">3 years</option></select></div>
+          </div>
+        </div>
+        <p id="apy-help" class="cfcf7b4">Rewards compound monthly at the APY you enter.</p>
+        <div class="ce4ea54" aria-live="polite" aria-atomic="true">
+          <p class="cdf077c">Estimated rewards</p>
+          <div class="c4c2dd3"><output id="received" for="amount">51.16</output><span>units</span></div>
+          <dl class="caab8a6">
+            <div><dt>Balance at end</dt><dd><output id="total" for="amount">1,051.16</output> units</dd></div>
+            <div><dt>APY used</dt><dd><output id="apyout" for="amount">5.00%</output></dd></div>
+          </dl>
+        </div>
+        <a class="cf938ba" href="dashboard/">Stake <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="var(--accent-ink)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <details class="c486a05">
+          <summary>How the estimate works</summary>
+          <p>Rewards compound monthly: the balance at the end equals the amount staked times (1 + APY/12) raised to the number of months in the period, and the estimated rewards are that balance minus your deposit. The APY you enter is the annual rate; actual rates vary with the network and validator.</p>
+        </details>
+        <noscript><p class="cfcf7b4">Enable JavaScript to calculate a different amount.</p></noscript>
+      </aside>
     </section>
-  </section>
+    <section id="key-facts" class="c6ba683" aria-labelledby="facts-heading">
+      <h2 id="facts-heading" class="c3e8208">Key facts</h2>
+      <div class="caae6ae"><table class="c251c4d"><tbody><tr><th scope="row">Concept</th><td>Stake once, keep a usable token</td></tr>
+<tr><th scope="row">Token received</th><td>Liquid staking token (LST), e.g. stETH, rETH</td></tr>
+<tr><th scope="row">Reward mechanic</th><td>Rebase or rising exchange rate</td></tr>
+<tr><th scope="row">Exit options</th><td>Market sale (instant) or protocol redemption (queue)</td></tr>
+<tr><th scope="row">DeFi use</th><td>Collateral, lending, liquidity pools</td></tr>
+<tr><th scope="row">Key risk</th><td>Depeg from underlying asset under stress</td></tr></tbody></table></div>
+    </section>
+    <main id="content" class="c6c6bc5">
+      <section class="cbc1961"><h2 class="c61df2e">What Is Liquid Staking</h2><div class="ceed6bc"><strong>Liquid Staking is a method of staking a proof-of-stake asset, such as ETH, through a protocol that mints a liquid staking token (LST) representing the staked position, so the capital keeps earning rewards while remaining transferable and usable elsewhere in DeFi.</strong> Instead of running your own validator or locking funds with no way to touch them, you deposit into a staking pool that batches many users' deposits, operates the underlying validators, and issues you a token against your deposit. That token is what makes the arrangement liquid — you hold something you can sell, transfer, or deploy at any moment, even though the actual stake continues validating blocks in the background.<h3>Native Staking vs Liquid Staking</h3>Native staking means running or delegating to a validator directly: you lock the minimum stake and wait through an exit queue when you want it back, with nothing to show in the meantime. Liquid Staking adds a layer on top — the protocol still runs validators, but it hands you a token the moment you deposit, so you are never without a liquid representation of your position.<h3>The Liquid Staking Token (LST)</h3>An LST such as stETH or rETH is a token that tracks the value of your underlying stake plus accumulated rewards. It is minted when you deposit and burned when you redeem, and in between it trades freely on exchanges and inside DeFi protocols. Holding the token is functionally equivalent to holding the staked asset plus its yield, which is why wallets and <a href="https://etherscan.io/" rel="nofollow noopener" target="_blank">on-chain explorers</a> treat it as a first-class asset rather than a claim ticket.<h3>Why Liquidity Matters</h3>Capital that cannot move earns the base staking yield and nothing else. Liquid Staking lets the same capital work twice: it earns validator rewards and, because the LST is liquid, it can simultaneously serve as collateral, trading inventory, or a liquidity pool asset — the main reason liquid staking tokens now represent a large share of all staked ETH.</div></section>
+<section class="cbc1961"><h2 class="c61df2e">How a Liquid Staking Token Accrues Rewards</h2><div class="ceed6bc">Validator rewards — consensus rewards for proposing and attesting blocks, plus a share of priority fees — flow into the staking pool continuously, and the protocol passes them to LST holders in one of two ways. Both approaches track the same underlying economics described in <a href="https://ethereum.org/en/staking/" rel="nofollow noopener" target="_blank">Ethereum's own staking documentation</a>; they differ only in how the token reflects the growing balance.<h3>Rebasing vs Value-Accruing Tokens</h3>A rebasing LST increases the number of tokens in your wallet over time, so your balance of the token itself grows while its price stays pegged near the underlying asset. A value-accruing LST instead keeps your token count fixed and raises the exchange rate between the LST and the underlying asset, so one token becomes redeemable for slightly more of the base asset each day. Both deliver the same reward, just through a different accounting mechanic, so check which model a given LST uses before integrating it into a tax tool or a DeFi position.<h3>Validator Operations Behind the Token</h3>None of this works without real validators doing real consensus work. Liquid staking protocols distribute deposits across node operators, who run the validators, risk being slashed for misbehavior, and hand back rewards net of a small protocol fee. You are trusting that operator set and the protocol's smart contracts, a different risk profile from running a validator yourself, so reviewing a provider's audit history is part of choosing where to stake.</div></section>
+<section class="cbc1961"><h2 class="c61df2e">Liquid Staking vs Restaking: Different Layers of Risk</h2><div class="ceed6bc">It helps to place Liquid Staking next to two things it gets confused with. Native staking is the base layer with no token at all. Restaking takes an already-liquid staking token and deposits it again into a separate protocol that secures additional applications with the same capital, in exchange for an extra reward layer. Liquid Staking is the middle step — it is what makes restaking possible, not restaking itself.<table><thead><tr><th>Model</th><th>What You Hold</th><th>Risk Added</th></tr></thead><tbody><tr><td>Native staking</td><td>A validator balance, not a token</td><td>Validator and slashing risk only</td></tr><tr><td>Liquid Staking</td><td>An LST (e.g. stETH, rETH)</td><td>Protocol and smart-contract risk on top of validator risk</td></tr><tr><td>Restaking</td><td>A restaked derivative of the LST</td><td>Additional slashing conditions from the services it secures</td></tr></tbody></table><h3>Why Restaking Adds a Layer, Not a Replacement</h3>Restaking does not replace Liquid Staking — it builds on it. The LST you already hold gets deposited into a restaking protocol, which pledges that same economic value to secure oracles, bridges or other middleware and pays an extra yield for doing so. That extra yield comes with extra slashing conditions defined by whatever service you are now securing, so a restaked position carries more ways to lose value than the plain LST it started from.</div></section>
+<section class="cbc1961"><h2 class="c61df2e">Calculating Your Staking Rewards</h2><div class="ceed6bc">Liquid Staking rewards compound continuously, so a rewards calculator is the fastest way to see what a given deposit, APY and holding period actually produce. Enter the amount you plan to stake, the current APY quoted by your chosen protocol, and the number of days or months you intend to hold the position, and the calculator projects the compounding reward on top of your principal.<ul><li>Enter the amount of the asset you plan to stake, in the asset's own units.</li><li>Enter the current APY for the LST you are considering — this moves with network-wide staking participation and validator rewards.</li><li>Choose a holding period in days or months.</li><li>Review the projected reward and ending balance, including compounding if the LST rebases or its exchange rate accrues.</li><li>Compare the net figure against alternative uses of the same capital, such as lending the LST instead of simply holding it.</li></ul></div></section>
+<section class="cbc1961"><h2 class="c61df2e">Using Liquid Staking Tokens Across DeFi</h2><div class="ceed6bc">The defining feature of Liquid Staking is that the token keeps working after you receive it. Billions of dollars of LSTs circulate through DeFi, a flow tracked in aggregate on <a href="https://defillama.com/" rel="nofollow noopener" target="_blank">DefiLlama's</a> liquid staking category, and the uses fall into a few recurring patterns.<h3>Lending and Borrowing</h3>Lending markets accept LSTs as collateral because they carry a predictable, yield-bearing value close to the underlying staked asset. You can post an LST as collateral and borrow a stablecoin against it, unlocking liquidity from a staked position without ever unstaking, though this adds liquidation risk on top of the staking position itself.<h3>Liquidity Pools and Collateral</h3>Pairing an LST against its own base asset in a liquidity pool is a common low-volatility strategy, since the two assets should trade close to parity outside of stress events. The same token also serves as margin collateral on some derivatives platforms, letting a staked position back a trade while still earning its underlying reward.</div></section>
+<section class="cbc1961"><h2 class="c61df2e">Redemption, Exit Queues, and Depeg Risk</h2><div class="ceed6bc">Exiting a Liquid Staking position works one of two ways: selling the LST on the open market for instant liquidity, or redeeming it directly with the protocol through an exit queue. Market selling is immediate but exposes you to whatever price the LST trades at; protocol redemption guarantees the peg but can take hours to days, a process documented for major protocols in the <a href="https://docs.lido.fi/" rel="nofollow noopener" target="_blank">Lido</a> and <a href="https://docs.rocketpool.net/" rel="nofollow noopener" target="_blank">Rocket Pool</a> documentation.<h3>What Causes a Depeg</h3>An LST can trade below its redemption value when sellers want liquidity faster than arbitrage can absorb, often during sharp sell-offs or a large holder's exit. The gap is usually temporary and closes as arbitrageurs redeem the discounted token for the full-value asset, but the discount can be real for anyone selling at the wrong moment.</div></section>
+<section class="cbc1961"><h2 class="c61df2e">Choosing a Liquid Staking Provider</h2><div class="ceed6bc">No two Liquid Staking protocols run the same way, so the practical differences — fee percentage, decentralization of node operators, audit history, and secondary-market depth for the LST — matter more than the headline APY, which tends to converge across providers close to the base staking rate described on the <a href="https://en.wikipedia.org/wiki/Ethereum" rel="nofollow noopener" target="_blank">Ethereum</a> protocol overview. A deeper secondary market means a smaller gap between the LST's price and its redemption value if you need to exit quickly, while a more decentralized operator set reduces the chance a single failure affects a meaningful share of deposits.</div></section><section class="cbc1961 c76138c" id="related"><h2 class="c61df2e">Related tools</h2><div class="ceed6bc"><ul><li><a href="https://staking-polygon-site.github.io/">Staking Polygon guide</a></li><li><a href="https://staking-pool.github.io/">Staking Pool</a></li><li><a href="https://stake-bnb.github.io/">Stake BNB</a></li><li><a href="https://avalanche-liquid-staking.github.io/">Avalanche Liquid Staking</a></li><li><a href="https://stakestone-app.github.io/">StakeStone guide</a></li></ul></div></section>
+      <details class="cd42f7b"><summary class="cb110cd">What is Liquid Staking in simple terms?</summary><div class="c3706c3">Liquid Staking is staking an asset like ETH through a protocol that gives you a token back — an LST — representing your stake and its rewards, so you keep a usable, tradable asset instead of locked, idle capital.</div></details>
+<details class="cd42f7b"><summary class="cb110cd">How is Liquid Staking different from regular staking?</summary><div class="c3706c3">Regular, native staking locks your asset with a validator and gives you nothing to hold until you exit. Liquid Staking mints a token the moment you deposit, so you have a liquid asset you can use elsewhere while the underlying stake keeps earning.</div></details>
+<details class="cd42f7b"><summary class="cb110cd">What is a liquid staking token (LST)?</summary><div class="c3706c3">An LST is the token a Liquid Staking protocol mints against your deposit. It tracks your staked balance plus rewards, either by growing in quantity (rebasing) or by rising in exchange rate against the underlying asset, and it trades freely on its own.</div></details>
+<details class="cd42f7b"><summary class="cb110cd">Is Liquid Staking the same as restaking?</summary><div class="c3706c3">No. Liquid Staking produces the token; restaking is a separate, optional step where that token is redeposited into another protocol to secure extra services for extra yield and extra risk.</div></details>
+<details class="cd42f7b"><summary class="cb110cd">Can a liquid staking token lose its peg?</summary><div class="c3706c3">Yes. An LST can trade below its redemption value during heavy selling or when a large holder exits quickly, since market demand for liquidity can outpace arbitrage. The gap is usually temporary but is a real risk for anyone selling during the dip.</div></details>
+<details class="cd42f7b"><summary class="cb110cd">How do I get my original asset back from Liquid Staking?</summary><div class="c3706c3">You can sell the LST on the open market for instant liquidity, or redeem it directly with the protocol through an exit queue that releases the underlying asset once validators are unwound, which can take hours to days.</div></details>
+<details class="cd42f7b"><summary class="cb110cd">What risks does Liquid Staking carry that native staking doesn't?</summary><div class="c3706c3">Liquid Staking adds smart-contract and protocol risk on top of ordinary validator and slashing risk, since you are trusting the staking protocol's code and its node-operator set, not just a single validator.</div></details>
+    </main>
+    <section id="sources" class="ca273ce" aria-labelledby="sources-heading">
+      <h2 id="sources-heading" class="c3e8208">Sources</h2>
+      <ul class="c3d8870"><li><a class="ca3e22b" href="https://ethereum.org/en/staking/" rel="nofollow noopener" target="_blank">Ethereum staking overview</a></li>
+<li><a class="ca3e22b" href="https://docs.lido.fi/" rel="nofollow noopener" target="_blank">Lido documentation</a></li>
+<li><a class="ca3e22b" href="https://docs.rocketpool.net/" rel="nofollow noopener" target="_blank">Rocket Pool documentation</a></li>
+<li><a class="ca3e22b" href="https://defillama.com/" rel="nofollow noopener" target="_blank">DefiLlama</a></li></ul>
+    </section>
+    <footer class="c7ab05f">
+      <span class="c45307f">Staking guide</span>
+      <div>Updated Nov 30, 2026</div>
+    </footer>
+  </div>
+  <script>
+    (() => {
+      const amount = document.getElementById('amount');
+      const apy = document.getElementById('apy');
+      const period = document.getElementById('period');
+      const help = document.getElementById('amount-help');
+      const received = document.getElementById('received');
+      const total = document.getElementById('total');
+      const apyout = document.getElementById('apyout');
+      const format = new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      let pending;
+      function num(el, min, max) {
+        const raw = el.value.trim();
+        const ok = /^(?:\d+(?:[.,]\d{1,4})?|[.,]\d{1,4})$/.test(raw);
+        const v = ok ? Number(raw.replace(',', '.')) : NaN;
+        return (Number.isFinite(v) && v >= min && v <= max) ? v : NaN;
+      }
+      function calculate() {
+        const value = num(amount, 1, 1000000);
+        const rate = num(apy, 0, 1000);
+        amount.setAttribute('aria-invalid', String(Number.isNaN(value)));
+        apy.setAttribute('aria-invalid', String(Number.isNaN(rate)));
+        if (Number.isNaN(value) || Number.isNaN(rate)) {
+          received.textContent = '—';
+          total.textContent = '—';
+          apyout.textContent = '—';
+          help.textContent = 'Enter an amount (1–1,000,000) and an APY (0–1,000%).';
+          return;
+        }
+        const years = Number(period.value) || 1;
+        const months = Math.max(1, Math.round(years * 12));
+        const monthly = rate / 100 / 12;
+        const endBalance = value * Math.pow(1 + monthly, months);
+        received.textContent = format.format(endBalance - value);
+        total.textContent = format.format(endBalance);
+        apyout.textContent = format.format(rate) + '%';
+        help.textContent = 'Enter an amount from 1 to 1,000,000 units.';
+      }
+      amount.addEventListener('input', () => { clearTimeout(pending); pending = setTimeout(calculate, 180); });
+      apy.addEventListener('input', () => { clearTimeout(pending); pending = setTimeout(calculate, 180); });
+      amount.addEventListener('blur', () => { clearTimeout(pending); calculate(); });
+      apy.addEventListener('blur', () => { clearTimeout(pending); calculate(); });
+      period.addEventListener('change', calculate);
+      calculate();
+    })();
+  </script>
+</body>
+</html>
 
-  <section class="learn" id="learn">
-    <p class="learn-h">Learn about liquid staking</p>
-    <div class="lrow">
-      <details class="lcard" name="learn" id="overview"><summary><span>What is it</span><span class="chev" aria-hidden="true"></span></summary><div class="lbody"><h2>What is liquid staking</h2>
-<h3>Stake and keep a receipt</h3>
-<p><strong>Liquid staking</strong> lets you stake a proof-of-stake asset such as ETH, SOL, AVAX or BNB without locking it in your own wallet. You deposit the asset into a staking protocol, which delegates it to validators, and you receive a liquid staking token (LST) in return. The LST represents your stake plus the rewards it earns.</p>
-<h3>Why the token matters</h3>
-<p>Because the LST is a normal token, you can hold it, trade it, post it as collateral or lend it while the underlying asset keeps earning staking rewards. With plain staking the position sits idle until you unstake.</p>
-<h3>Two ways LSTs show rewards</h3>
-<ul>
-<li><strong>Rebasing:</strong> the token price targets 1:1 with the underlying asset and your balance grows as rewards arrive.</li>
-<li><strong>Value-accruing:</strong> your balance stays the same and each token becomes redeemable for more of the underlying asset over time.</li>
-</ul>
-<p>Both give the same economic result. The difference shows up in wallets, accounting and how some DeFi apps handle a changing balance.</p></div></details>
-
-      <details class="lcard" name="learn" id="compare"><summary><span>Native vs liquid</span><span class="chev" aria-hidden="true"></span></summary><div class="lbody"><h2>Native staking vs liquid staking</h2>
-<div class="tbl"><table><caption>Native staking compared with liquid staking</caption><thead><tr><th scope="col"></th><th scope="col">Native staking</th><th scope="col">Liquid staking</th></tr></thead><tbody><tr><th scope="row">What you hold</th><td>a locked or delegated position</td><td>a transferable LST</td></tr><tr><th scope="row">Use in DeFi</th><td>none while staked</td><td>yes, as collateral, in pools or lending</td></tr><tr><th scope="row">Exit</th><td>unbond and wait for the network period</td><td>redeem through the protocol or sell the LST on a DEX</td></tr><tr><th scope="row">Fees</th><td>validator commission, if you delegate</td><td>protocol fee taken from rewards, plus gas</td></tr><tr><th scope="row">Main risks</th><td>slashing, lock-up, running a validator</td><td>smart contracts, depeg, validator set quality, slashing</td></tr></tbody></table></div>
-<h3>In practice</h3>
-<p>Native staking is simpler and has fewer moving parts, but your stake cannot be used elsewhere. Liquid staking adds a protocol layer and a token in exchange for flexibility, and with it extra risk you should weigh before you stake.</p></div></details>
-
-      <details class="lcard" name="learn" id="how"><summary><span>How to stake</span><span class="chev" aria-hidden="true"></span></summary><div class="lbody"><h2>How to liquid stake</h2>
-<h3>Stake and exit</h3>
-<p>You deposit the asset, the protocol stakes it with its validators, and the LST is minted to your wallet. Leaving works in one of two ways: redeem the LST through the protocol, or sell it on a DEX.</p>
-<h3>Step by step</h3>
-<ol>
-<li>Connect your wallet and choose the asset you want to stake, for example ETH.</li>
-<li>Enter an amount and review the LST you will receive, the exchange rate and the estimated gas.</li>
-<li>Sign the stake transaction; the LST arrives in your wallet and starts reflecting rewards.</li>
-<li>Hold the LST, or use it in DeFi while the underlying asset stays staked.</li>
-<li>To exit, redeem through the protocol or swap the LST on a DEX.</li>
-</ol>
-<h3>Redeem or sell</h3>
-<p>Redeeming returns the underlying asset at the protocol rate, but you wait for the unbonding period or withdrawal queue of that network. Selling on a DEX is immediate at the market price, which can be lower than the value of the underlying asset, especially when markets are stressed.</p></div></details>
-
-      <details class="lcard" name="learn" id="fees"><summary><span>Fees &amp; gas</span><span class="chev" aria-hidden="true"></span></summary><div class="lbody"><h2>What liquid staking costs</h2>
-<h3>Protocol fee</h3>
-<p>Most liquid staking protocols keep a share of the staking rewards. It is not charged on your deposit; it reduces the rewards your LST accrues, so the yield you see is already net of it. The exact share depends on the protocol you stake with.</p>
-<h3>Gas</h3>
-<p>Staking, redeeming and any swap are separate on-chain transactions, each paid in the native asset of the chain. See how <a href="https://ethereum.org/en/developers/docs/gas/" target="_blank" rel="nofollow noopener">gas works</a> on Ethereum. Some networks may also need a one-time token approval before a swap.</p>
-<h3>Exit cost</h3>
-<p>Redeeming through the protocol costs gas and time. Selling on a DEX adds price impact, slippage and pool fees, and the LST may trade below the underlying asset. Keep some native asset in your wallet to pay gas.</p></div></details>
-
-      <details class="lcard" name="learn" id="security"><summary><span>Security</span><span class="chev" aria-hidden="true"></span></summary><div class="lbody"><h2>Risks and staying safe</h2>
-<h3>Non-custodial by design</h3>
-<p>You connect your own wallet and sign every transaction yourself. This interface builds and quotes transactions; it never holds your funds or keys.</p>
-<h3>Risks specific to liquid staking</h3>
-<ul>
-<li><strong>Smart contracts:</strong> staking and token contracts can contain bugs or be exploited.</li>
-<li><strong>Depeg:</strong> the LST can trade below the underlying asset, and redemption may take time.</li>
-<li><strong>Validator set quality:</strong> a protocol relies on its validators for uptime and honest behavior.</li>
-<li><strong>Slashing:</strong> validator penalties can reduce the value backing the LST.</li>
-</ul>
-<h3>Before you sign</h3>
-<ul>
-<li>Verify the LST contract address; lookalike tokens are common.</li>
-<li>Check the rate, gas estimate and any approval request in your wallet.</li>
-<li>Do not stake funds you may need on short notice.</li>
-</ul></div></details>
-
-      <details class="lcard" name="learn" id="faq"><summary><span>FAQ</span><span class="chev" aria-hidden="true"></span></summary><div class="lbody lfaq"><h2>Liquid Staking FAQ</h2>
-<h3>What is liquid staking?</h3>
-<p>Liquid staking lets you stake a proof-of-stake asset and receive a liquid staking token that represents the stake plus its rewards. You can use that token in DeFi while the underlying asset stays staked.</p>
-<h3>What is the difference between rebasing and value-accruing LSTs?</h3>
-<p>A rebasing LST targets a 1:1 price with the underlying asset and increases your token balance as rewards arrive. A value-accruing LST keeps your balance fixed and becomes redeemable for more of the underlying asset over time.</p>
-<h3>How do I get my staked asset back?</h3>
-<p>You can redeem the LST through the protocol, which returns the underlying asset after the network's unbonding period or withdrawal queue. You can also sell the LST on a DEX right away at the market price.</p>
-<h3>Can an LST trade below the value of the underlying asset?</h3>
-<p>Yes. A DEX price is set by supply and demand, so an LST can trade below the underlying asset, particularly in stressed markets or when redemption is slow. Redeeming through the protocol avoids that discount but takes longer.</p>
-<h3>Who takes the fee, and how much of my rewards does it cost?</h3>
-<p>The staking protocol keeps a share of the rewards, so your LST accrues net yield. The share varies by protocol and is not charged on your deposit. You also pay gas on every transaction.</p>
-<h3>Is liquid staking safe?</h3>
-<p>It carries more risk than native staking because of smart contracts, possible depeg, validator set quality and slashing. Funds stay in your wallet and you sign every transaction, but losses are possible and nothing here is advice.</p></div></details>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <div class="foot"><span>&copy; 2026 Liquid Staking</span><span class="sep">&middot;</span><a href="legal.html#privacy">Privacy</a><span class="sep">&middot;</span><a href="legal.html#terms">Terms</a><span class="sep">&middot;</span><span>Non-custodial &middot; Liquid staking</span></div>
-</footer>
-
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<script>
-(function(){
-"use strict";
-var tabs=[].slice.call(document.querySelectorAll('.tab'));
-tabs.forEach(function(t){t.addEventListener('click',function(){tabs.forEach(function(x){x.classList.toggle('on',x===t);});});});
-
-var toast=document.getElementById('toast'),tT;
-function notify(m){toast.textContent=m;toast.classList.add('show');clearTimeout(tT);tT=setTimeout(function(){toast.classList.remove('show');},3000);}
-[].slice.call(document.querySelectorAll('[data-toast]')).forEach(function(b){b.addEventListener('click',function(){notify(b.getAttribute('data-toast'));});});
-
-function openHash(){var id=location.hash.slice(1);if(!id)return;var c=document.getElementById(id);if(c&&c.matches&&c.matches('.lcard[name="learn"]'))c.open=true;}
-window.addEventListener('hashchange',openHash);openHash();
-[].slice.call(document.querySelectorAll('.nlinks a')).forEach(function(a){a.addEventListener('click',function(){var c=document.getElementById(a.getAttribute('href').slice(1));if(c&&c.matches('.lcard'))c.open=true;});});
-})();
-</script>
-</body></html>
